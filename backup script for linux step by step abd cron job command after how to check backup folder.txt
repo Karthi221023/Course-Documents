@@ -1,0 +1,96 @@
+Step 1: Create the Backup Script 
+nano backup.sh
+
+#!/bin/bash
+
+# Configuration
+BACKUP_DIR="/mnt/backup_drive/system_backups" # Directory to store backups (ideally on a separate disk)
+SOURCE_DIRS="/etc /var/log /home"             # Directories to back up
+DATE_FORMAT=$(date +"%Y-%m-%d_%H-%M-%S")
+ARCHIVE_NAME="system_backup_$DATE_FORMAT.tar.gz"
+LOG_FILE="/var/log/backup_script.log"
+RETENTION_DAYS=7 # How many days to keep backups
+
+# Create backup directory if it doesn't exist
+mkdir -p "$BACKUP_DIR"
+
+# Create the backup
+echo "Starting backup at $DATE_FORMAT..." >> "$LOG_FILE"
+tar -czf "$BACKUP_DIR/$ARCHIVE_NAME" $SOURCE_DIRS
+if [ $? -eq 0 ]; then
+    echo "Backup successful: $ARCHIVE_NAME" >> "$LOG_FILE"
+else
+    echo "Backup failed!" >> "$LOG_FILE"
+fi
+
+# Clean up old backups (files older than RETENTION_DAYS days)
+find "$BACKUP_DIR" -type f -name 'system_backup_*.tar.gz' -mtime +$RETENTION_DAYS -exec rm {} \;
+echo "Old backups cleaned up." >> "$LOG_FILE"
+echo "--------------------------------" >> "$LOG_FILE"
+
+Step 2: Make the Script Executable 
+chmod +x backup.sh
+
+Step 3: Move the Script to a System Directory 
+Move the script to a standard location for system scripts, such as /usr/local/bin or /etc/cron.daily. 
+sudo mv backup.sh /usr/local/bin/system_backup.sh
+
+Step 4: Automate with Cron Job Command 
+sudo crontab -e
+
+Add the following line to the end of the file to run the backup script every night at 2:00 AM: 
+0 2 * * * /usr/local/bin/system_backup.sh >/dev/null 2>&1
+
+Add the following line to the end of the file to run the backup script every minute evey hour everyday month year: 
+* * * * * /usr/local/bin/system_backup.sh >/dev/null 2>&1
+
+backup file check panna 
+ ls -l /mnt/backup_drive/system_backups
+output
+[root@localhost home]# ls -l /mnt/backup_drive/system_backups
+total 35936
+-rw-r--r--. 1 root root 6131299 Feb  7 14:49 system_backup_2026-02-07_14-49-01.tar.gz
+-rw-r--r--. 1 root root 6131454 Feb  7 14:50 system_backup_2026-02-07_14-50-01.tar.gz
+-rw-r--r--. 1 root root 6131562 Feb  7 14:51 system_backup_2026-02-07_14-51-01.tar.gz
+-rw-r--r--. 1 root root 6131670 Feb  7 14:52 system_backup_2026-02-07_14-52-01.tar.gz
+-rw-r--r--. 1 root root 6131811 Feb  7 14:53 system_backup_2026-02-07_14-53-01.tar.gz
+-rw-r--r--. 1 root root 6131923 Feb  7 14:54 system_backup_2026-02-07_14-54-01.tar.gz
+
+ls -l  /usr/local/bin/system_backup.sh
+-rwxr-xr-x. 1 root root 970 Feb  7 14:44 /usr/local/bin/system_backup.sh
+[root@localhost home]# ls
+karthi  Linux
+
+Verify contents: Use
+ tar -tvf /mnt/backup_drive/system_backups/system_backup_2026-02-07_14-49-01.tar.gz
+
+extract akum 
+
+Read logs: Use cat /var/log/backup_script.log
+ to see the success messages Medium.
+
+cat /var/log/backup_script.log
+Starting backup at 2026-02-07_14-49-01...
+Backup successful: system_backup_2026-02-07_14-49-01.tar.gz
+Old backups cleaned up.
+--------------------------------
+Starting backup at 2026-02-07_14-50-01...
+Backup successful: system_backup_2026-02-07_14-50-01.tar.gz
+Old backups cleaned up.
+--------------------------------
+Starting backup at 2026-02-07_14-51-01...
+Backup successful: system_backup_2026-02-07_14-51-01.tar.gz
+Old backups cleaned up.
+--------------------------------
+Starting backup at 2026-02-07_14-52-01...
+Backup successful: system_backup_2026-02-07_14-52-01.tar.gz
+Old backups cleaned up.
+--------------------------------
+Starting backup at 2026-02-07_14-53-01...
+Backup successful: system_backup_2026-02-07_14-53-01.tar.gz
+Old backups cleaned up.
+--------------------------------
+Starting backup at 2026-02-07_14-54-01...
+Backup successful: system_backup_2026-02-07_14-54-01.tar.gz
+Old backups cleaned up.
+--------------------------------

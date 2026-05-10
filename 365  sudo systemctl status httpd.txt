@@ -1,0 +1,71 @@
+ 365  sudo systemctl status httpd
+  366  systemctl status httpd
+  367  sudo dnf install httpd -y
+  368  sudo systemctl status httpd
+  369  sudo systemctl start httpd
+  370  sudo systemctl status httpd
+  371  curl -I localhost
+  372  sudo systemctl enable httpd 
+  373  sudo systemctl start httpd
+  374  sudo systemctl status httpd
+  375  sudo systemctl enable httpd 
+  376  sudo systemctl start httpd
+  377  curl -I localhost
+  378  sudo systemctl status httpd
+  379  nmap 
+  380  nmap localhost
+  381  sudo systemctl status httpd
+  382  curl -I 10.171.10.136
+  383  cd /
+  384  cd /var/www/html/
+  385  ls
+  386  index.html
+  387  touch index.html
+  388  ls
+  389  curl -I 10.171.10.136
+  390  sudo dnf install mysql-server -y
+  391  sudo systemctl enable mysqld 
+  392  sudo systemctl start mysqld
+  393  sudo mysql_secure_installation
+  394  cd /
+  395  cd /var/www/html/
+  396  ls
+  397  cd .
+  398  cd /
+  399  cd ~
+  400  sudo dnf install php php-mysqlnd php-fpm -y
+  401  sudo systemctl restart httpd
+  402  curl -I localhost:php
+  403  sudo firewall-cmd --zone=public --permanent --add-service=http
+  404  sudo firewall-cmd --zone=public --permanent --add-service=https
+  405  sudo firewall-cmd --reload
+  406  cd /var/www/html/
+  407  nano index.html 
+  408  sudo dnf install java-17-openjdk-devel -y
+  409  java -version
+  410  wget https://pkg.jenkins.io/redhat/jenkins-2.540-1.noarch.rpm
+  411  cd /
+  412  cd ~
+  413  wget https://pkg.jenkins.io/redhat/jenkins-2.540-1.noarch.rpm
+  414  yum install wget -y~
+  415  yum install wget -y
+  416  wget --version
+  417  wget https://pkg.jenkins.io/redhat/jenkins-2.540-1.noarch.rpm
+  418  
+  419  sudo curl -fsSL https://pkg.jenkins.io/redhat/jenkins.io.key | sudo tee /etc/pki/rpm-gpg/jenkins.key > /dev/null
+  420  echo -e "[jenkins]\nname=Jenkins\nbaseurl=https://pkg.jenkins.io/redhat/ \ngpgcheck=1\ngpgkey=https://pkg.jenkins.io/redhat/jenkins.io.key" | sudo tee /etc/yum.repos.d/jenkins.repo
+  421  sudo dnf install jenkins -y
+  422  dnf clean packages
+  423  sudo rm -f /etc/yum.repos.d/jenkins.repo
+  424  sudo rpm --import https://pkg.jenkins.io/redhat/jenkins.io-2023.key
+  425  /etc/yum.repos.d/jenkins.repo
+  426  nano /etc/yum.repos.d/jenkins.repo
+  427  dnf clean all
+  428  dnf install jenkins
+  429  sudo wget -O /etc/yum.repos.d/jenkins.repo https://pkg.jenkins.io/redhat-stable/jenkins.repo
+  430  sudo rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io-2023.key
+  431  sudo dnf install jenkins -y
+  432  sudo systemctl status jenkins
+  433  sudo systemctl start jenkins
+  434  sudo systemctl enable jenkins
+  435  sudo systemctl status jenkins

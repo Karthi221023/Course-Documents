@@ -1,0 +1,55 @@
+sudo dnf install docker -y
+
+sudo systemctl status docker
+sudo systemctl start docker
+sudo systemctl status docker
+
+docker pull httpd
+
+docker run -d \
+--name apache \
+-p 80:80 \
+httpd
+
+docker ps
+docker ps -a
+*************************************************
+docker pull mysql:8.0
+
+docker run -d \
+--name mysql \
+-p 3306:3306 \
+-e MYSQL_ROOT_PASSWORD=Root@123 \
+-e MYSQL_DATABASE=testdb \
+mysql:8.0
+
+docker ps
+docker ps -a
+*************************************************
+docker exec -it mysql mysql -uroot -p
+PASSWORD=Root@123
+
+********************************************
+docker pull phpmyadmin/phpmyadmin
+
+docker run -d \
+  --name my-phpmyadmin \
+  --link mysql:db \
+  -p 8080:80 \
+  phpmyadmin/phpmyadmin
+
+docker ps
+docker ps -a
+************************************************
+docker pull louislam/uptime-kuma:1
+
+docker run -d \
+  --name uptime-kuma \
+  --restart unless-stopped \
+  -p 3001:3001 \
+  -v uptime-kuma-data:/app/data \
+  louislam/uptime-kuma:1
+
+docker ps
+docker ps -a
+

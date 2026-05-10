@@ -1,0 +1,129 @@
+sudo dnf update -y
+rocky os
+sudo dnf install java-17-openjdk-devel -y
+amazon os
+sudo dnf install java-17-amazon-corretto-devel -y
+java -version
+
+**Option -1***
+wget https://pkg.jenkins.io/redhat/jenkins-2.540-1.noarch.rpm
+
+sudo curl -fsSL https://pkg.jenkins.io/redhat/jenkins.io.key | sudo tee /etc/pki/rpm-gpg/jenkins.key > /dev/null
+
+echo -e "[jenkins]\nname=Jenkins\nbaseurl=https://pkg.jenkins.io/redhat/ \ngpgcheck=1\ngpgkey=https://pkg.jenkins.io/redhat/jenkins.io.key" | sudo tee /etc/yum.repos.d/jenkins.repo
+
+
+
+sudo dnf install jenkins -y
+
+sudo systemctl start jenkins
+sudo systemctl enable jenkins
+sudo systemctl status Jenkins
+
+
+**Option -2***
+dnf install wget
+wget https://pkg.jenkins.io/redhat/jenkins-2.540-1.noarch.rpm
+sudo dnf install jenkins-2.540-1.noarch.rpm
+
+sudo systemctl start jenkins
+sudo systemctl enable jenkins
+sudo systemctl status jenkins
+
+journalctl -u jenkins
+tail -f /var/log/jenkins/jenkins.log
+
+option3:
+Amazon
+
+sudo rm -f /etc/yum.repos.d/jenkins.repo
+
+
+
+sudo rpm --import https://pkg.jenkins.io/redhat/jenkins.io.key
+
+
+sudo tee /etc/yum.repos.d/jenkins.repo << 'EOF'
+[jenkins]
+name=Jenkins-stable
+baseurl=https://pkg.jenkins.io/redhat-stable
+gpgcheck=1
+gpgkey=https://pkg.jenkins.io/redhat/jenkins.io.key
+enabled=1
+EOF
+
+
+
+
+sudo dnf clean all
+sudo dnf makecache
+
+
+sudo dnf install jenkins -y
+
+
+option4
+
+sudo rpm -qa gpg-pubkey* | grep jenkins
+
+
+
+sudo rpm -e gpg-pubkey-45f2c3d5*
+
+
+sudo rpm --import https://pkg.jenkins.io/redhat/jenkins.io-2023.key
+
+
+
+rpm -qi gpg-pubkey | grep Jenkins -A5
+
+
+
+sudo nano /etc/yum.repos.d/jenkins.repo
+
+[jenkins]
+name=Jenkins-stable
+baseurl=https://pkg.jenkins.io/redhat-stable
+enabled=1
+gpgcheck=1
+gpgkey=https://pkg.jenkins.io/redhat/jenkins.io-2023.key
+
+
+
+sudo dnf clean all
+sudo rm -rf /var/cache/dnf
+sudo dnf makecache
+
+
+sudo dnf install jenkins -y
+
+
+sudo systemctl daemon-reexec
+sudo systemctl enable jenkins
+sudo systemctl start jenkins
+sudo systemctl status jenkins
+
+
+http://<EC2_PUBLIC_IP>:8080
+
+
+Get password:
+
+sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+
+
+
+dnf install git
+
+ sudo yum install maven -y
+ sh "mvn clean package"
+ mvn clean package
+ mvn clean verify
+ mvn -v
+
+git clone https://github.com/spring-projects/spring-petclinic.git
+cd spring-petclinic
+ls
+vn clean package
+
+manage jenkins>tools>maven la potanum

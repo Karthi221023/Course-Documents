@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Basic Template</title>
+</head>
+<body>
+  <p>
+    This is a bigger paragraph in a basic HTML template.
+    It contains more text to make it longer and clearer,
+    while keeping the structure simple and easy to read.
+  </p>
+</body>
+</html>

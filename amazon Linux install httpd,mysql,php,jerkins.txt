@@ -1,0 +1,56 @@
+amazon Linux install httpd,mysql,php,jenkins
+
+  sudo dnf install httpd -y
+  sudo systemctl status httpd
+  sudo systemctl start httpd
+  sudo systemctl enable httpd
+  sudo systemctl status httpd
+
+MySQL
+
+ sudo dnf install https://dev.mysql.com/get/mysql84-community-release-el9-1.noarch.rpm -y
+ sudo dnf install mysql-community-server -y
+ sudo systemctl status mysqld
+ sudo systemctl start mysqld
+ sudo systemctl status mysqld
+ sudo systemctl enable mysqld
+ sudo grep 'temporary password' /var/log/mysqld.log
+ sudo mysql_secure_installation -p
+ mysql -u root -p
+
+php
+
+sudo yum install -y php php-mysqlnd php-mbstring php-xml php-gd php-curl
+
+php --version
+
+jerkin
+
+sudo wget -O /etc/yum.repos.d/jenkins.repo \
+    https://pkg.jenkins.io/rpm-stable/jenkins.repo
+
+sudo rpm --import https://pkg.jenkins.io/rpm-stable/jenkins.io-2026.key
+
+sudo yum upgrade
+
+[root@ip-172-31-17-159 ec2-user]# sudo yum upgrade
+Jenkins-stable                                                                                                                                                 10 kB/s | 833  B     00:00    
+Jenkins-stable                                                                                                                                                112 kB/s | 1.6 kB     00:00    
+Importing GPG key 0x14ABFC68:
+ Userid     : "Jenkins Project <jenkinsci-board@googlegroups.com>"
+ Fingerprint: 5E38 6EAD B55F 0150 4CAE 8BCF 7198 F4B7 14AB FC68
+ From       : https://pkg.jenkins.io/rpm-stable/repodata/repomd.xml.key
+Is this ok [y/N]: y
+
+Total download size: 14 k
+Is this ok [y/N]: 
+
+sudo yum install java-21-amazon-corretto -y
+
+sudo yum install jenkins -y
+sudo systemctl status jenkins
+sudo systemctl enable jenkins
+sudo systemctl start jenkins
+sudo systemctl status jenkins
+sudo systemctl enable jenkins
+sudo systemctl status jenkins

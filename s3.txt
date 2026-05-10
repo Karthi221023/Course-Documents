@@ -1,0 +1,56 @@
+dnf install awscli
+
+sudo yum install -y fuse fuse-devel fuse3 fuse3-devel automake gcc-c++ git make libcurl-devel libxml2-devel openssl-devel
+
+cd /usr/src
+sudo rm -rf s3fs-fuse
+sudo git clone https://github.com/s3fs-fuse/s3fs-fuse.git
+cd s3fs-fuse
+./autogen.sh
+./configure
+make
+sudo make install
+
+df -hT
+cat /etc/os-release
+sudo dnf install -y fuse3 fuse3-libs awscli automake autoconf libtool gcc-c++ fuse3-devel git curl-devel libxml2-devel libstdc++-devel 
+make pkgconfig
+
+which s3fs
+s3fs --version
+curl http://169.254.169.254/latest/meta-data/iam/security-credentials/
+aws s3 ls
+aws s3 ls s3://karthi0604karthi
+
+
+sudo mkdir /mnt/karthi
+sudo chown root:root /mnt/karthi
+sudo chmod 755 /mnt/karthi
+sudo nano /etc/fuse.conf
+# etuthutu save pannanum
+lsmod | grep fuse
+sudo dnf install -y mount-s3
+lsmod | grep fuse
+ls -l /bin/fusermount3
+sudo s3fs karthi0604karthi /mnt/karthi -o iam_role=auto -o allow_other -o use_path_request_style -o url=https://s3.amazonaws.com -o dbglevel=info -o curldbg
+
+sudo mount-s3 karthi0604karthi /mnt/karthi
+df -h | grep karthi
+df -hT | grep s3fs
+ls /mnt/karthi
+cd /mnt/karthi/
+ls
+
+now not use check panna than:    curl http://169.254.169.254/latest/meta-data/iam/security-credentials/
+
+next ithu:
+sudo nano /etc/fstab
+
+karthi0604karthi /mnt/karthi fuse.s3fs _netdev,iam_role=auto,allow_other,use_path_request_style 0 0
+
+sudo mount -a
+
+
+
+
+

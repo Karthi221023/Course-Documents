@@ -1,0 +1,92 @@
+sudo df -hT
+sudo lsblk
+sudo mkfs.ext4 /dev/sdc 
+(Warning: This action will destroy(format) all data on the specified device.)
+(volume backup not use this commnand)
+sudo mkdir -p /mnt/karthi
+sudo mount /dev/sdc /mnt/karthi
+sudo df -hT
+
+enable :
+sudo blkid /dev/sdc    
+
+/dev/sdc: UUID="cfc75195-49d3-4788-ac08-2b707c666c89" BLOCK_SIZE="4096" TYPE="ext4"
+
+UUID="a2d909a3-e009-40b8-8cac-ead53db6057a /mnt/karthi ext4 defaults 0 0
+(or)
+sudo nano /etc/fstab
+
+UUID=cfc75195-49d3-4788-ac08-2b707c666c89 /mnt/karthi ext4 defaults,nofail,x-systemd.requires=cloud-init.service 0 0
+
+sudo mount -a
+
+cd /mnt/karthi
+
+fallocate -l 10G testfile.txt
+du -sch * ----list akum folder size wise
+
+sudo df -hT
+
+unmount command but not inside path /mnt/karthi
+
+umount /mnt/karthi
+
+df -h | grep karthi
+
+Linux volume to New Linux instance
+****************************************
+    1  df -hT
+    2  lsblk
+    3  sudo mkdir -p /mnt/karthi
+    4  sudo mount /dev/sdc /mnt/karthi
+    5  sudo df -hT
+    6  sudo blkid /dev/sdc    
+    7  sudo nano /etc/fstab
+    8  sudo mount -a
+    9  sudo df -hT
+   10  cd /mnt/karthi/
+   11  ls
+   12  cd /
+   13  umount /mnt/karthi
+   14  df -hT
+   15  lsblk
+-------------------------------------------
+Once use windows next use in Linux
+-------------------------------------------
+
+sudo yum install ntfs-3g -y
+sudo mount -t ntfs-3g /dev/nvme1n1 /mnt/karthi
+
+modprobe ntfs3
+lsblk
+mkdir /mnt/ntfs
+mount -t ntfs3 /dev/sdc /mnt/ntfs
+df -hT
+nano /etc/fstab
+/dev/sdc  /mnt/ntfs  ntfs3  defaults  0  0
+mount -a
+-------------------------------------------
+I Use This Option karthi 28.04.2026
+----------------------------------------------------------------
+modprobe ntfs3
+lsblk
+mkdir /mnt/ntfs
+mount /dev/nvme1n1p2 /mnt/ntfs
+blkid /dev/nvme1n1p2
+
+/dev/nvme1n1p2: LABEL="Karthi" BLOCK_SIZE="512" UUID="524C98F34C98D359" TYPE="ntfs" PARTLABEL="Basic data partition" PARTUUID="f4ede281-018d-44b1-9a38-93a0b8e7ac2d"
+
+[If mount faile use this]
+
+modprobe ntfs3
+mount -t ntfs3 -o ro /dev/nvme1n1p2 /mnt/ntfs
+lsblk -f]  no use
+
+nano /etc/fstab
+UUID=524C98F34C98D359  /mnt/ntfs  ntfs3  defaults,nofail  0  0
+
+mount -a
+reboot
+df -hT
+
+fallocate -l 1G testfile.txt

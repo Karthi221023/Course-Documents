@@ -1,0 +1,30 @@
+sever 1
+****************************
+sudo su - root
+ls
+mkdir karthi
+df -hT
+
+mount via IP
+*************
+Using the NFS client:
+sudo mount -t nfs4 -o nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2,noresvport 172.31.20.5:/ efs
+Note: last efs change to foldername karthi
+sudo mount -t nfs4 -o nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2,noresvport 172.31.20.5:/ karthi
+df -hT
+cd karthi/
+ls
+touch file file1 file2
+ls -rtl
+
+sever 1
+****************************
+sudo su - root
+ls
+mkdir jaswanth
+df -hT
+sudo mount -t nfs4 -o nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2,noresvport 172.31.20.5:/ jaswanth/
+df -hT
+cd jaswanth/
+ls -lrt
+output : server 1 file list akum

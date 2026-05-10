@@ -1,0 +1,80 @@
+Step 1: Add the MySQL Yum Repository
+
+Update the system packages:
+sudo dnf update -y
+
+Install the MySQL repository RPM package:
+sudo dnf install https://dev.mysql.com/get/mysql80-community-release-el9-1.noarch.rpm -y
+
+
+Step 2: Install the MySQL Server 
+
+Import the MySQL GPG key (optional, usually handled by the RPM but good practice):
+sudo rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
+
+Install the MySQL server:
+sudo dnf install mysql-community-server -y
+
+Step 3: Start and Configure MySQL Server 
+
+Start the MySQL service and enable it to start on boot
+sudo systemctl enable --now mysqld
+
+Check the status of the MySQL service
+sudo systemctl status mysqld
+
+Retrieve the temporary root password from the error log:
+sudo grep 'temporary password' /var/log/mysqld.log
+
+output: : E.B2MdwsU:Bb
+
+Log in to the MySQL server using the temporary password
+mysql -u root -p
+
+Change the root password:
+sql
+ALTER USER 'root'@'localhost' IDENTIFIED BY 'MyNewStrongP@ssw0rd!';
+exit;
+ithuthan password  MyNewStrongP@ssw0rd!
+
+Secure the Installation:::
+sudo mysql_secure_installation
+
+Estimated strength of the password: 100
+Change the password for root ? ((Press y|Y for Yes, any other key for No) : yes
+
+New password: Karthi@2003
+
+Re-enter new password: Karthi@2003
+
+Validate password plugin: No
+
+Set root password: Yes
+
+Remove anonymous users: Yes
+
+Disallow root login remotely: Yes
+
+Remove test database: Yes
+
+Reload privilege tables: Yes
+
+
+Log in to the MySQL server using the temporary password
+mysql -u root -p
+
+Uninstallation on Fedora
+Stop MySQL Service: Ensure the server is not running.
+
+sudo systemctl stop mysqld
+
+Remove MySQL Packages: Use the package manager to remove the server and client components.
+sudo dnf remove mysql mysql-server
+
+Remove Associated Dependencies: Remove any unused dependencies.
+sudo dnf autoremove
+
+Delete Configuration and Data Files: Manually remove the database files and configuration to complete the removal.
+sudo rm -rf /var/lib/mysql
+sudo rm -rf /etc/my.cnf
+

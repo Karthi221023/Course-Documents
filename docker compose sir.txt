@@ -1,0 +1,82 @@
+Use yml setup*********
+
+sudo dnf install docker -y
+
+sudo systemctl status docker
+sudo systemctl start docker
+sudo systemctl status docker
+
+sudo dnf install -y docker-compose-plugin
+
+Last metadata expiration check: 0:12:02 ago on Fri Feb 20 07:08:47 2026.
+No match for argument: docker-compose-plugin
+Error: Unable to find a match: docker-compose-plugin
+
+sudo curl -L "https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+sudo chmod +x /usr/local/bin/docker-compose
+docker-compose --version
+
+
+sudo systemctl restart docker
+
+sudo usermod -aG docker ec2-user
+newgrp docker
+
+mkdir -p /home/ec2-user/apache
+
+nano /home/ec2-user/apache/index.html
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Docker Apache</title>
+</head>
+<body>
+  <h1>Apache running from HOST path</h1>
+  <p>/home/ec2-user/apache/index.html</p>
+</body>
+</html>
+
+
+mkdir ~/docker
+cd ~/docker
+
+nano docker-compose.yml
+
+version: "3.9"
+
+services:
+  httpd:
+    image: httpd:latest
+    container_name: apache
+    ports:
+      - "80:80"
+    volumes:
+      - /home/ec2-user/apache:/usr/local/apache2/htdocs
+    restart: always
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: Root@123
+      MYSQL_DATABASE: testdb
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: always
+
+volumes:
+  mysql_data:
+----------------------------------------------------------------
+docker-compose up -d
+
+docker-compose ps
+docker-compose ps -a
+
+docker exec -it mysql mysql -uroot -p
+
+Root@123
+
+docker exec -it apache bash

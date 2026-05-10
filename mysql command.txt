@@ -1,0 +1,72 @@
+
+sudo dnf install -y https://dev.mysql.com/get/mysql80-community-release-el9-1.noarch.rpm
+sudo dnf clean all
+sudo dnf makecache
+sudo dnf install -y mysql-community-server
+sudo dnf install -y mysql-community-server --nogpgcheck
+sudo dnf install -y mysql-community-{server,client,common,libs} --nogpgcheck
+sudo systemctl start mysqld
+sudo systemctl enable mysqld
+
+
+
+sudo grep 'temporary password' /var/log/mysqld.log      
+
+password: R6-w=Ew-wfV#
+
+sudo mysql_secure_installation
+
+Validate password plugin: No
+
+Set root password: Yes
+
+Remove anonymous users: Yes
+
+Disallow root login remotely: Yes
+
+Remove test database: Yes
+
+Reload privilege tables: Yes
+
+
+
+basic MySQL commands
+login :  mysql -u root -p
+
+SHOW DATABASES;
+
+CREATE DATABASE karthi;
+
+USE karthi;
+
+DROP DATABASE karthi;
+
+Backup
+mysqldump -u root -p karthi > karthi.sql
+
+Restore
+mysql -u root -p karthi < karthi.sql
+
+EXIT;
+-- or
+QUIT;
+
+UNINSTALLED COMMANDS
+********************************************************
+sudo systemctl stop mysqld
+sudo systemctl disable mysqld
+
+sudo dnf remove -y mysql-community-server mysql-community-client mysql-community-common mysql-community-libs
+
+sudo dnf remove -y mysql-community-*
+
+sudo rm -rf /var/lib/mysql
+sudo rm -rf /etc/my.cnf
+sudo rm -rf /etc/my.cnf.d
+
+sudo rm -rf /var/log/mysql*
+
+sudo dnf remove -y mysql80-community-release
+
+sudo dnf clean all
+sudo dnf makecache

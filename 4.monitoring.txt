@@ -1,0 +1,60 @@
+sudo dnf update -y
+
+curl -fsSL https://rpm.nodesource.com/setup_lts.x | sudo bash -
+
+sudo dnf install -y nodejs
+
+node -v
+npm -v
+
+sudo dnf install -y git
+
+cd /opt
+
+sudo git clone https://github.com/louislam/uptime-kuma.git
+
+sudo chown -R $USER:$USER uptime-kuma
+
+cd uptime-kuma
+
+npm run setup
+
+sudo npm install -g pm2
+
+pm2 install pm2-logrotate
+
+pm2 start server/server.js --name uptime-kuma
+
+pm2 startup
+
+***********************************************************************
+PM2 will output a command like this:
+
+sudo env PATH=$PATH:/usr/bin pm2 startup systemd -u rocky --hp /home/rocky
+
+***********************************************************************
+
+
+pm2 save
+
+
+sudo dnf install -y nginx
+
+sudo systemctl start nginx
+sudo systemctl enable nginx
+
+nginx -v
+systemctl status nginx
+
+If firewall is on use this CMD:-
+sudo firewall-cmd --permanent --add-service=http
+sudo firewall-cmd --permanent --add-service=https
+sudo firewall-cmd --reload
+
+
+http://YOUR_SERVER_IP:3001
+
+https://api.telegram.org/bot8708639087:AAGMTgkldZ_HJ82QdigeywTVNKFvQjXIyzI/getUpdates
+
+https://api.telegram.org/bot8509229132:AAE8a2pGkrvkWAUY35eAVIpKZ2I9snW5Obw/getUpdates
+

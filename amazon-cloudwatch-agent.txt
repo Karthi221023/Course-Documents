@@ -1,0 +1,9 @@
+Install the CloudWatch agent:
+sudo yum install -y amazon-cloudwatch-agent
+
+Run the configuration wizard to generate a configuration file:
+sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-config-wizard
+
+sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -c file:/opt/aws/amazon-cloudwatch-agent/bin/config.json -s
+
+sudo systemctl status amazon-cloudwatch-agent

@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Info</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 40px;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            max-width: 400px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>My Current Info</h2>
+    <p><strong>Date & Time:</strong> <span id="datetime"></span></p>
+    <p><strong>IP Address:</strong> <span id="ip">Loading...</span></p>
+</div>
+
+<script>
+    // Show current date and time
+    function updateDateTime() {
+        const now = new Date();
+        document.getElementById("datetime").textContent = now.toString();
+    }
+    updateDateTime();
+
+    // Get public IP address
+    fetch("https://api.ipify.org?format=json")
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById("ip").textContent = data.ip;
+        })
+        .catch(() => {
+            document.getElementById("ip").textContent = "Unable to fetch IP";
+        });
+</script>
+
+</body>
+</html>

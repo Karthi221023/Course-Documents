@@ -1,0 +1,15 @@
+sudo yum install -y php php-mysqlnd php-mbstring php-xml php-gd php-curl
+
+# Restart Apache to load PHP
+sudo systemctl restart httpd
+
+cd /var/www/html
+sudo wget https://www.phpmyadmin.net/downloads/phpMyAdmin-latest-all-languages.tar.gz
+sudo tar -xvzf phpMyAdmin-latest-all-languages.tar.gz
+sudo mv phpMyAdmin-*-all-languages phpmyadmin
+sudo rm phpMyAdmin-latest-all-languages.tar.gz
+
+sudo chown -R apache:apache /var/www/html/phpmyadmin
+
+# Restart Apache to load PHP
+sudo systemctl restart httpd

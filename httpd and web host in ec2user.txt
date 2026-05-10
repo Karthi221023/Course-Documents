@@ -1,0 +1,48 @@
+    1  systemctl status httpd
+    2  dnf install httpd
+    3  systemctl status httpd
+    4  systemctl start httpd.s
+    5  systemctl start httpd
+    6  systemctl status httpd
+    7  reboot
+    8  systemctl status httpd
+    9  systemctl start httpd
+   10  systemctl enable httpd
+   11  reboot
+   12  systemctl start httpd
+   13  systemctl status httpd
+   14  cd /var/www/html/
+   15  ls
+   16  cd /
+   17  nano /var/www/html/index.html
+   18  nano /var/www/html/index.html
+   19  sudo nano/etc/httpd/conf/httpd.conf
+   20  sudo nano /etc/httpd/conf/httpd.conf
+   21  cd /home/ec2-user/
+   22  ls
+   23  nano /home/ec2-user/index.html
+   24  chmod 755 /home/ec2-user/
+   25  chmod 755 /home/ec2-user/
+   26  chmod 644 /home/ec2-user/index.html 
+   27  cd /
+   28  getenforce
+   29  grep -R "DocumentRoot" /etc/httpd/
+   30  systemctl restart httpd
+   31  history
+
+ssh -i .\karthi1995.pem ec2-user@54.225.8.78
+
+sudo yum update -y
+sudo yum install -y httpd
+sudo systemctl start httpd
+sudo systemctl enable httpd
+
+
+sudo chown -R ec2-user:ec2-user /var/www/html
+
+ scp -i .\karthi1995.pem -r \Users\Lenovo\Downloads\templatemo_607_glass_admin\templatemo_607_glass_admin\*.html ec2-user@54.225.8.78:/var/www/html
+ scp -i .\karthi1995.pem -r \Users\Lenovo\Downloads\templatemo_607_glass_admin\templatemo_607_glass_admin\*.css ec2-user@54.225.8.78:/var/www/html
+ scp -i .\karthi1995.pem -r \Users\Lenovo\Downloads\templatemo_607_glass_admin\templatemo_607_glass_admin\*.js ec2-user@54.225.8.78:/var/www/html
+
+scp -i .\karthi1995.pem -r "./templatemo_607_glass_admin/" ec2-user@54.225.8.78:/var/www/html
+

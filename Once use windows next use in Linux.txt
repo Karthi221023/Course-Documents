@@ -1,0 +1,26 @@
+Once use windows next use in Linux
+For AWS OS
+df -hT
+lsblk
+lsblk -f
+modprobe ntfs3
+mkdir /mnt/karthi
+mount /dev/nvme1n1p2 /mnt/karthi
+
+enable panna command:
+blkid /dev/nvme1n1p2
+/dev/nvme1n1p2: LABEL="karthi" BLOCK_SIZE="512" UUID="463EE3D83EE3BF55" TYPE="ntfs" PARTLABEL="Basic data partition" PARTUUID="e4ce74b2-63a6-4b5f-9359-8bf4e6a3027b"
+
+nano /etc/fstab
+UUID=463EE3D83EE3BF55  /mnt/karthi  ntfs3  defaults,nofail  0  0
+
+mount -a
+df -hT
+reboot
+
+df -hT | grep karthi
+lsblk -f
+mount -a
+
+
+umount /mnt/karthi

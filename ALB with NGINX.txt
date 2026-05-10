@@ -1,0 +1,27 @@
+server1
+
+#!/bin/bash
+# Update the system and install Nginx
+sudo yum update -y
+sudo yum install -y nginx
+
+# Start and enable Nginx service
+sudo systemctl start nginx
+sudo systemctl enable nginx
+
+# Create a custom index.html for Server 1
+echo "<h1>Welcome to Server 1</h1>" | sudo tee /usr/share/nginx/html/index.html
+
+server2
+
+#!/bin/bash
+# Update the system and install Nginx
+sudo yum update -y
+sudo yum install -y nginx
+
+# Start and enable Nginx service
+sudo systemctl start nginx
+sudo systemctl enable nginx
+
+# Create a custom index.html for Server 2
+echo "<h1>Welcome to Server 2</h1>" | sudo tee /usr/share/nginx/html/index.html

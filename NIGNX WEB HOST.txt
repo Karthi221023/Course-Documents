@@ -1,0 +1,46 @@
+sudo useradd node
+sudo passwd node
+new password: node
+su - node
+password: node
+ec2-user page la
+sudo usermod -aG wheel node
+su - node
+sudo yum install nginx -y
+sudo systemctl start nginx
+sudo systemctl enable nginx
+sudo systemctl status nginx
+cd /usr/share/nginx/html
+ls
+sudo dnf install git -y
+sudo git clone https://github.com/sshehrozali/prototype-web.git
+ls
+pwd
+sudo mv /usr/share/nginx/html/prototype-web/* .
+ls
+ sudo git clone https://github.com/pras75299/Healthcare-Website.git
+   23  ls
+   24  sudo cp -r ./Healthcare-Website/* .
+   25  ls
+now webpage open 
+
+change path /var/www/html and web host
+**********************************************************
+# Create the directory if it somehow got deleted
+sudo mkdir -p /var/www/html
+
+# Go into the directory
+cd /var/www/html
+
+sudo git clone https://github.com/Rauliqbal/portfolio-template.git
+ls
+sudo cp -r /var/www/html/portfolio-template/* .
+sudo chown -R nginx:nginx /var/www/html
+sudo chmod -R 755 /var/www/html
+Update Nginx Configuration
+sudo vi /etc/nginx/nginx.conf
+or
+sudo nano /etc/nginx/nginx.conf
+root /var/www/html; change pannanum
+sudo nginx -t         
+sudo systemctl restart nginx

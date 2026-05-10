@@ -1,0 +1,49 @@
+ 1  dnf install httpd -y
+    2  systemctl start httpd
+    3  systemctl status httpd
+    4  systemctl enable httpd
+    5  systemctl status httpd
+    6  ls blk
+    7  lsblk
+    8  df -ht
+    9  df -hT
+   10  file -s /dev/nvme1n1
+   11  mkfs -t exe4 /dev/nvme1n1
+   12  file -s /dev/sdc
+   13  mkfs -t exe4 /dev/sdc
+   14  mkdir /mnt/karthi
+   15  ls -lha /mnt/karthi/
+   16  file -s /dev/sdc
+   17  mkfs. exe4 /dev/sdc
+   18  mkfs.exe4 /dev/sdc
+   19  mkfs.ext4 /dev/sdc
+   20  df -hT
+   21  mount /dev/sdc karthi
+   22* mk
+   23  df -hT
+   24  reboot
+   25  lsblk
+   26  df -hT
+   27  file -s /dev/sdc
+   28  mkfs.ext4 /dev/sdc
+   29  cd /mnt/karthi/
+   30  ls
+   31  mount -a
+   32  mkdir kar
+   33  cd kar/
+   34  touch aws.txt
+   35  nano aws.txt
+   36  cd /mnt
+   37  ls
+   38  cd karthi/
+   39  ls
+   40  df -hT
+   41  mount -a
+   42  df -hT
+   43  cd /
+   44  umount /mnt/karthi
+   45  file -s /dev/sdc
+   46  mkfs.ext4 /dev/sdc
+   47  mount /dev/sdc /mnt/karthi/
+   48  df -hT
+   49  history

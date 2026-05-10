@@ -1,0 +1,93 @@
+dnf install nmap
+
+
+
+
+dnf install firewalld
+
+systemctl status firewalld
+
+systemctl start firewalld
+
+systemctl enable firewalld
+
+Remove public SSH access:
+
+firewall-cmd --permanent --remove-service=ssh
+
+
+Allow SSH only from your IPs:
+
+firewall-cmd --permanent \
+  --add-rich-rule='rule family="ipv4" source address="172.31.29.75" port port="22" protocol="tcp" accept'
+
+firewall-cmd --permanent \
+  --add-rich-rule='rule family="ipv4" source address="157.51.62.74" port port="22" protocol="tcp" accept'
+
+
+firewall-cmd --reload
+
+Remove the SSH allow rule for 172.31.31.255:::
+firewall-cmd --permanent \
+  --remove-rich-rule='rule family="ipv4" source address="172.31.31.255" port port="22" protocol="tcp" accept'
+
+
+Verify the rule:
+firewall-cmd --list-rich-rules
+
+
+
+firewall-cmd --get-active-zones
+
+Example
+public
+  interfaces: ens5
+
+
+firewall-cmd --zone=public --list-services
+
+firewall-cmd --permanent --remove-service=ssh
+firewall-cmd --reload
+
+
+
+✅ FIX: Assign ens5 to the public zone
+firewall-cmd --permanent --zone=public --add-interface=ens5
+firewall-cmd --reload
+✅ VERIFY (VERY IMPORTANT)
+firewall-cmd --get-active-zones
+You MUST see:
+firewall-cmd --get-active-zones
+✅ FIX: Assign ens5 to the public zone
+firewall-cmd --permanent --zone=public --add-interface=ens5
+firewall-cmd --reload
+✅ VERIFY (VERY IMPORTANT)
+firewall-cmd --get-active-zones
+You MUST see:
+
+public
+  interfaces: ens5
+
+
+firewall-cmd --list-rich-rules
+Ensure SSH service is still removed globally:
+firewall-cmd --zone=public --list-services
+
+
+
+php block rule
+nano /etc/httpd/conf.d/phpMyAdmin.conf
+
+
+<Directory /usr/share/phpMyAdmin>
+    AddDefaultCharset UTF-8
+
+    Require ip 172.31.31.255
+    Require ip 157.51.62.74
+</Directory>
+
+
+systemctl restart httpd
+
+
+http://server-ip/phpmyadmin

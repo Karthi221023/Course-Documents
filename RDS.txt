@@ -1,0 +1,9 @@
+inside RDS
+-------------
+mysql -h database-1.cmp4caumol5r.us-east-1.rds.amazonaws.com -P 3306 -u admin -p'<Enter_DB_Password>' --ssl-verify-server-cert  --ssl-ca=/certs/global-bundle.pem MySQL
+
+this one replace with down one paste in an terminal and then ask password now MySQL open that enough.
+-------------------------------------------------------------------------------------------------------
+
+mysql -h database-1.cmp4caumol5r.us-east-1.rds.amazonaws.com -u admin -p
+
